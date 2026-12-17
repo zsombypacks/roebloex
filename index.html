@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Roblox</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><g transform='rotate(-15 12 12)'><path fill='%2300a2ff' fill-rule='evenodd' d='M3 3h18v18H3z M9.2 9.2h5.6v5.6H9.2z'/></g></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080808;
+    --panel: #101014;
+    --blue: #00a2ff;
+    --blue-deep: #0077cc;
+    --text: #f3f4f6;
+    --muted: #9a9aa4;
+    --line: rgba(255,255,255,.11);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { min-height: 100%; scroll-behavior: smooth; }
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Space Grotesk", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    padding: 26px 24px 60px;
+    overflow-x: hidden;
+    position: relative;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(800px 480px at 50% 0%, rgba(0,119,204,.16), transparent 72%);
+    pointer-events: none;
+    z-index: -1;
+  }
+  .site-header, main { position: relative; width: 100%; max-width: 1100px; margin: 0 auto; }
+  .site-header { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 54px; }
+  .lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px;
+    background: rgba(18,18,22,.88);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.28);
+  }
+  .lang-btn {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #a8a8b1;
+    font: 600 .96rem/1 "Space Grotesk", sans-serif;
+    letter-spacing: .01em;
+    padding: 13px 27px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform .2s ease, color .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .lang-btn { padding: 13px 16px; }
+  .lang-btn:hover {
+    transform: scale(1.07);
+    color: #fff;
+    border-color: rgba(0,162,255,.45);
+    background: rgba(0,162,255,.10);
+    box-shadow: 0 0 18px rgba(0,162,255,.22), 0 0 5px rgba(0,162,255,.18);
+  }
+  .lang-btn[aria-pressed="true"] {
+    color: #fff;
+    background: linear-gradient(135deg, rgba(0,162,255,.20), rgba(0,119,204,.10));
+    border-color: rgba(0,162,255,.42);
+    box-shadow: inset 0 0 14px rgba(0,162,255,.07), 0 0 14px rgba(0,162,255,.10);
+  }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+  main { min-height: 420px; }
+  [hidden] { display: none !important; }
+
+  /* Download tab */
+  #loader-panel { text-align: center; padding: clamp(20px, 5vh, 55px) 0 35px; }
+  #loader-panel h1 {
+    font-size: clamp(3.6rem, 15.5vw, 11rem);
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -.04em;
+    color: var(--blue);
+    margin-bottom: clamp(30px, 6vh, 65px);
+    animation: rise .8s cubic-bezier(.2,.7,.2,1) both;
+  }
+  #loader-panel h2 { font-size: clamp(1.4rem, 3.2vw, 2.2rem); font-weight: 700; margin-bottom: 18px; animation: rise .8s .12s both; }
+  .status { color: var(--blue); font-size: 1.05rem; font-weight: 500; margin-bottom: 8px; animation: rise .8s .2s both; }
+  .sub { color: var(--muted); font-size: .95rem; min-height: 1.5em; animation: rise .8s .26s both; }
+  .sub a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+  .sub a:hover { color: #fff; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 600px) {
+    body { padding: 18px 16px 42px; }
+    .site-header { margin-bottom: 36px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="lang" role="group" aria-label="Language / Nyelv">
+    <button class="lang-btn" type="button" data-lang="hu" aria-pressed="true">HU</button>
+    <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main>
+  <section id="loader-panel">
+    <h1>Roblox</h1>
+    <h2 data-i18n="h2"></h2>
+    <p class="status" data-i18n="status"></p>
+    <p class="sub" id="sub" aria-live="polite"></p>
+    <noscript>
+      <p class="sub" style="margin-top:24px"><a href="https://www.roblox.com/download/client" rel="noopener noreferrer">Download Roblox</a></p>
+    </noscript>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  var SOURCE = "https://www.roblox.com/download/client"; // Official Roblox installer
+  var DELAY = 3;
+
+  var T = {
+    hu: {
+      h2: "Roblox telepítő letöltése",
+      status: "A letöltés hamarosan elindul.",
+      countdown: function (n) { return "Indul " + n + " másodperc múlva…"; },
+      starting: "A letöltés indul…",
+      retry: 'Próbáld meg frissíteni az oldalt, vagy <a href="' + SOURCE + '">töltsd le innen közvetlenül</a>.',
+    },
+    en: {
+      h2: "Roblox Setup Download",
+      status: "Your download should start shortly.",
+      countdown: function (n) { return "Starting in " + n + "…"; },
+      starting: "Download starting…",
+      retry: 'Try refreshing the page, or <a href="' + SOURCE + '">download it directly here</a>.',
+    }
+  };
+
+  var sub = document.getElementById("sub");
+  var langBtns = document.querySelectorAll(".lang-btn");
+
+  var lang = "hu";
+  try {
+    var saved = localStorage.getItem("lang");
+    if (saved === "hu" || saved === "en") lang = saved;
+    else if (navigator.language && navigator.language.toLowerCase().indexOf("hu") !== 0) lang = "en";
+  } catch (e) {
+    if (navigator.language && navigator.language.toLowerCase().indexOf("hu") !== 0) lang = "en";
+  }
+
+  var left = DELAY;
+  var phase = "countdown"; // countdown | starting | retry
+  var started = false;
+  var timer = null;
+  var retryTimer = null;
+
+  function renderSub() {
+    if (phase === "countdown") sub.textContent = T[lang].countdown(left);
+    else if (phase === "starting") sub.textContent = T[lang].starting;
+    else sub.innerHTML = T[lang].retry;
+  }
+
+  function applyLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = T[l][el.getAttribute("data-i18n")]; });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (el) { el.innerHTML = T[l][el.getAttribute("data-i18n-html")]; });
+    langBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === l)); });
+    renderSub();
+    try { localStorage.setItem("lang", l); } catch (e) {}
+  }
+
+  function startDownload() {
+    if (started) return;
+    started = true;
+    phase = "starting";
+    renderSub();
+    window.location.href = SOURCE;
+    retryTimer = setTimeout(function () {
+      phase = "retry";
+      renderSub();
+    }, 6000);
+  }
+
+  function beginCountdown() {
+    if (started || timer) return;
+    renderSub();
+    timer = setInterval(function () {
+      left -= 1;
+      if (left > 0) {
+        renderSub();
+      } else {
+        clearInterval(timer);
+        timer = null;
+        startDownload();
+      }
+    }, 1000);
+  }
+
+  langBtns.forEach(function (b) {
+    b.addEventListener("click", function () { applyLang(b.getAttribute("data-lang")); });
+  });
+
+  applyLang(lang);
+  beginCountdown();
+})();
+</script>
+</body>
+</html>
